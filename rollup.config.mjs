@@ -13,6 +13,14 @@ const sdPlugin = "com.robertw.xplane.sdPlugin";
  */
 const config = {
 	input: "src/plugin.ts",
+	// zod (pulled in by @elgato/streamdeck 3.x) triggers harmless annotation and
+	// circular-import warnings; silence only those, keep everything else visible.
+	onwarn(warning, warn) {
+		const fromZod = (id) => id?.includes(`${path.sep}node_modules${path.sep}zod${path.sep}`);
+		if (warning.code === "INVALID_ANNOTATION" && fromZod(warning.id)) return;
+		if (warning.code === "CIRCULAR_DEPENDENCY" && warning.ids?.every(fromZod)) return;
+		warn(warning);
+	},
 	output: {
 		file: `${sdPlugin}/bin/plugin.js`,
 		sourcemap: isWatching,
