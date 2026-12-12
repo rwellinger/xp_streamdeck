@@ -8,7 +8,9 @@
 
 import streamDeck, {
 	action,
+	type DialAction,
 	type DidReceiveSettingsEvent,
+	type KeyAction,
 	type KeyDownEvent,
 	type KeyUpEvent,
 	SingletonAction,
@@ -66,7 +68,7 @@ interface ParsedSettings {
 }
 
 interface ActionState {
-	action: WillAppearEvent<RotarySettings>["action"];
+	action: KeyAction<RotarySettings> | DialAction<RotarySettings>;
 	parsed: ParsedSettings;
 	handle?: SubscriptionHandle;
 	lastValue?: DataRefValue;
@@ -86,6 +88,7 @@ export class XPlaneRotary extends SingletonAction<RotarySettings> {
 	}
 
 	override async onWillAppear(ev: WillAppearEvent<RotarySettings>): Promise<void> {
+		if (!ev.action.isKey() && !ev.action.isDial()) return;
 		const parsed = parseSettings(ev.payload.settings ?? {});
 		const state: ActionState = {
 			action: ev.action,

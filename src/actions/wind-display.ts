@@ -8,7 +8,9 @@
 
 import streamDeck, {
 	action,
+	type DialAction,
 	type DidReceiveSettingsEvent,
+	type KeyAction,
 	SingletonAction,
 	type WillAppearEvent,
 	type WillDisappearEvent,
@@ -42,7 +44,7 @@ interface SlotState {
 }
 
 interface ActionState {
-	action: WillAppearEvent<WindDisplaySettings>["action"];
+	action: KeyAction<WindDisplaySettings> | DialAction<WindDisplaySettings>;
 	label: string;
 	speedUnit: string;
 	convention: ArrowConvention;
@@ -63,6 +65,7 @@ export class XPlaneWindDisplay extends SingletonAction<WindDisplaySettings> {
 	}
 
 	override async onWillAppear(ev: WillAppearEvent<WindDisplaySettings>): Promise<void> {
+		if (!ev.action.isKey() && !ev.action.isDial()) return;
 		const parsed = parseSettings(ev.payload.settings ?? {});
 		const state: ActionState = {
 			action: ev.action,

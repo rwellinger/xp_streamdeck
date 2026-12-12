@@ -8,7 +8,9 @@
 
 import streamDeck, {
 	action,
+	type DialAction,
 	type DidReceiveSettingsEvent,
+	type KeyAction,
 	type KeyDownEvent,
 	type KeyUpEvent,
 	type WillAppearEvent,
@@ -53,10 +55,13 @@ export class XPlaneDataRefWrite extends SubscribableAction<DataRefWriteSettings,
 		super(xplane, "dataref-write");
 	}
 
-	protected override createState(ev: WillAppearEvent<DataRefWriteSettings>): ActionState {
+	protected override createState(
+		ev: WillAppearEvent<DataRefWriteSettings>,
+		action: KeyAction<DataRefWriteSettings> | DialAction<DataRefWriteSettings>,
+	): ActionState {
 		const parsed = parseSettings(ev.payload.settings ?? {});
 		return {
-			action: ev.action,
+			action,
 			path: parsed.path,
 			label: parsed.label,
 			format: parsed.format,

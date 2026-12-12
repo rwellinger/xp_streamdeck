@@ -8,7 +8,9 @@
 
 import streamDeck, {
 	action,
+	type DialAction,
 	type DidReceiveSettingsEvent,
+	type KeyAction,
 	type WillAppearEvent,
 } from "@elgato/streamdeck";
 import type { JsonObject } from "@elgato/utils";
@@ -45,10 +47,13 @@ export class XPlaneDataRefDisplay extends SubscribableAction<DataRefDisplaySetti
 		super(xplane, "dataref-display");
 	}
 
-	protected override createState(ev: WillAppearEvent<DataRefDisplaySettings>): ActionState {
+	protected override createState(
+		ev: WillAppearEvent<DataRefDisplaySettings>,
+		action: KeyAction<DataRefDisplaySettings> | DialAction<DataRefDisplaySettings>,
+	): ActionState {
 		const parsed = parseSettings(ev.payload.settings ?? {});
 		return {
-			action: ev.action,
+			action,
 			path: parsed.path,
 			label: parsed.label,
 			format: parsed.format,

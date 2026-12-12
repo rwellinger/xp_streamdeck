@@ -8,7 +8,9 @@
 
 import streamDeck, {
 	action,
+	type DialAction,
 	type DidReceiveSettingsEvent,
+	type KeyAction,
 	SingletonAction,
 	type WillAppearEvent,
 	type WillDisappearEvent,
@@ -64,7 +66,7 @@ interface SlotState {
 }
 
 interface ActionState {
-	action: WillAppearEvent<MultiDataRefDisplaySettings>["action"];
+	action: KeyAction<MultiDataRefDisplaySettings> | DialAction<MultiDataRefDisplaySettings>;
 	title: string;
 	slots: SlotState[];
 	zeroSnap?: number;
@@ -82,6 +84,7 @@ export class XPlaneMultiDataRefDisplay extends SingletonAction<MultiDataRefDispl
 	}
 
 	override async onWillAppear(ev: WillAppearEvent<MultiDataRefDisplaySettings>): Promise<void> {
+		if (!ev.action.isKey() && !ev.action.isDial()) return;
 		const parsed = parseSettings(ev.payload.settings ?? {});
 		const state: ActionState = {
 			action: ev.action,

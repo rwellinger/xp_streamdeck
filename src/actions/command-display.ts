@@ -8,7 +8,9 @@
 
 import streamDeck, {
 	action,
+	type DialAction,
 	type DidReceiveSettingsEvent,
+	type KeyAction,
 	type KeyDownEvent,
 	type WillAppearEvent,
 } from "@elgato/streamdeck";
@@ -48,10 +50,13 @@ export class XPlaneCommandDisplay extends SubscribableAction<CommandDisplaySetti
 		super(xplane, "command-display");
 	}
 
-	protected override createState(ev: WillAppearEvent<CommandDisplaySettings>): ActionState {
+	protected override createState(
+		ev: WillAppearEvent<CommandDisplaySettings>,
+		action: KeyAction<CommandDisplaySettings> | DialAction<CommandDisplaySettings>,
+	): ActionState {
 		const parsed = parseSettings(ev.payload.settings ?? {});
 		return {
-			action: ev.action,
+			action,
 			path: parsed.path,
 			label: parsed.label,
 			format: parsed.format,

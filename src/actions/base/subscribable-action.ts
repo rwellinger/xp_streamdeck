@@ -7,7 +7,9 @@
  */
 
 import streamDeck, {
+	type DialAction,
 	type DidReceiveSettingsEvent,
+	type KeyAction,
 	SingletonAction,
 	type WillAppearEvent,
 	type WillDisappearEvent,
@@ -30,7 +32,7 @@ import type { DataRefValue, SubscriptionHandle, XPlaneClient } from "../../xplan
  * base treats it as "no subscription, just show the label".
  */
 export interface SubscribableState<TSettings extends JsonObject> {
-	action: WillAppearEvent<TSettings>["action"];
+	action: KeyAction<TSettings> | DialAction<TSettings>;
 	path: string;
 	label: string;
 	handle?: SubscriptionHandle;
@@ -68,7 +70,10 @@ export abstract class SubscribableAction<
 		selectors.watch((changed) => this.onSelectorsChanged(changed));
 	}
 
-	protected abstract createState(ev: WillAppearEvent<TSettings>): TState;
+	protected abstract createState(
+		ev: WillAppearEvent<TSettings>,
+		action: KeyAction<TSettings> | DialAction<TSettings>,
+	): TState;
 
 	protected abstract updateStateFromSettings(
 		state: TState,
@@ -78,7 +83,8 @@ export abstract class SubscribableAction<
 	protected abstract render(state: TState): void;
 
 	override async onWillAppear(ev: WillAppearEvent<TSettings>): Promise<void> {
-		const state = this.createState(ev);
+		if (!ev.action.isKey() && !ev.action.isDial()) return;
+		const state = this.createState(ev, ev.action);
 		this.states.set(ev.action.id, state);
 		await this.applySubscription(state);
 	}

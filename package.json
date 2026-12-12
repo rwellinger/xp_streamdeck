@@ -19,7 +19,7 @@
     },
     "devDependencies": {
         "@biomejs/biome": "2.4.14",
-        "@elgato/cli": "^1.7.4",
+        "@elgato/cli": "^1.10.7",
         "@resvg/resvg-js": "^2.6.2",
         "@rollup/plugin-commonjs": "^29.0.2",
         "@rollup/plugin-node-resolve": "^15.2.2",
@@ -35,7 +35,7 @@
         "typescript": "^5.2.2"
     },
     "dependencies": {
-        "@elgato/streamdeck": "^2.1.0",
+        "@elgato/streamdeck": "^3.0.8",
         "ws": "^8.20.0"
     }
 }

@@ -130,7 +130,7 @@ To keep buttons visually consistent (one of M01's pain points was inconsistent p
 
 - The **dev laptop has no Stream Deck connected.** Stream Deck app + plugin sideloading reach ~90% of testing surface; final hardware verification happens on the flight-sim Mac.
 - X-Plane runs on the same Mac as Stream Deck — both default to localhost.
-- **No Windows test machine available locally.** Windows is officially supported (manifest declares it; OFL Inter is embedded so build-time icons render identically), but runtime verification on Windows relies on community user reports. A community user did the original port and validated against the AW109 profile — flag suspected Windows-specific issues to be confirmed there before assuming they reproduce on real hardware.
+- **Windows is tested by the owner** on his own Windows environment (manifest declares it; OFL Inter is embedded so build-time icons render identically). A community user did the original port and validated against the AW109 profile. Hand Windows verification steps to the owner instead of deferring them to community reports.
 - Smoke-test the X-Plane Web API with `curl` first whenever debugging suspect plugin behavior:
   ```
   curl 'http://localhost:8086/api/v3/datarefs?filter[name]=sim/cockpit2/controls/gear_handle_down'
