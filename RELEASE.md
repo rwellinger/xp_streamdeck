@@ -2,6 +2,19 @@
 
 Native plugin for **macOS** and **Windows**. Controls X-Plane 12 through its Web API: any DataRef or command on a button, live values and state-based images.
 
+### What's New in v1.7.5
+
+  - **EC135 profile for the Stream Deck XL, greatly extended** — now covers most of the cockpit:
+    - **Autopilot** (new page): AP, A.TRIM, FORCE TRIM REL, HDG, NAV, APP, GS, VS, IAS, ALT, ALT.A and TEST, with live values for heading, vertical speed, airspeed and altitude, plus buttons to adjust them and heading sync.
+    - **ICP**: EXT, NAV, PFD, ND, map range, DH, baro/QNH, attitude reference and course source on one page.
+    - **Ground**: SAS controls (SAS decouple, yaw SAS, P/R SAS, pitch damper) and HI NR added; the main switch, FADEC, generator and battery layout was reworked.
+    - **GTN 750** (new page): HOME, Direct-To and the FMS knobs. Requires the TDS GTNXi.
+    - **Transponder** now has its own page and shows the current code.
+    - **Tools** (new page): searchlight control, hoist, sling load, helmet visor, weight & fuel, HEMS tablet.
+    - **Start page**: GPU, strobe, nav, beacon and landing lights, and direct links to Tools, ICP and View.
+  - **New icons**: push buttons in yellow, orange, gray, purple and brown, and arrow keys in neutral gray.
+  - Updated to the Stream Deck SDK 3.x. General improvements to stability.
+
 ### What's New in v1.7.4
 
   - General improvements of stability, security and maintainability.
