@@ -18,7 +18,8 @@ export type IconGroup =
 	| "alerts"
 	| "emergency"
 	| "caution"
-	| "advisory";
+	| "advisory"
+	| "neutral";
 
 // One accent color per functional group — keeps the whole set visually calm.
 // The group name is also the output subdirectory (out/icons/<group>/).
@@ -39,6 +40,7 @@ export const GROUP_ACCENT: Record<IconGroup, string> = {
 	emergency: "#ef4444", // red — EMER / FIRE / FUEL CUT-style buttons (red != always warning in cockpit context)
 	caution: "#f59e0b", // orange — caution-level switches (one step below emergency red)
 	advisory: "#ffeb00", // yellow — advisory-level switches (master-caution style)
+	neutral: "#80868a", // gray — same face color as btn_gray, for function-neutral arrows
 };
 
 type IconBase = {
@@ -151,7 +153,17 @@ export type DotIcon = {
 // Round push-button tile — like a doorbell or start button. Filled body in the
 // chosen color, darker bezel ring, glossy upper highlight for a 3D pressable
 // look. No label (a Stream Deck title overlay can sit on top if needed).
-export type PushButtonColor = "red" | "green" | "white" | "blue" | "black";
+export type PushButtonColor =
+	| "red"
+	| "green"
+	| "white"
+	| "blue"
+	| "black"
+	| "yellow"
+	| "orange"
+	| "gray"
+	| "lila"
+	| "brown";
 export type PushButtonIcon = {
 	kind: "pushbutton";
 	name: string;
@@ -540,6 +552,12 @@ export const catalog: IconDef[] = [
 	{ kind: "nudge", name: "g_left", direction: "left", group: "g1000" },
 	{ kind: "nudge", name: "g_right", direction: "right", group: "g1000" },
 
+	// Same labelless arrows in neutral gray (matches btn_gray).
+	{ kind: "nudge", name: "g_up_gray", direction: "up", group: "neutral" },
+	{ kind: "nudge", name: "g_down_gray", direction: "down", group: "neutral" },
+	{ kind: "nudge", name: "g_left_gray", direction: "left", group: "neutral" },
+	{ kind: "nudge", name: "g_right_gray", direction: "right", group: "neutral" },
+
 	// === G1000 — dual-concentric rotary knob indicators ===
 	{ kind: "knob", name: "g_outer_left", variant: "outer-ccw", group: "g1000" },
 	{ kind: "knob", name: "g_outer_right", variant: "outer-cw", group: "g1000" },
@@ -611,4 +629,9 @@ export const catalog: IconDef[] = [
 	{ kind: "pushbutton", name: "btn_white", color: "white", group: "buttons" },
 	{ kind: "pushbutton", name: "btn_blue", color: "blue", group: "buttons" },
 	{ kind: "pushbutton", name: "btn_black", color: "black", group: "buttons" },
+	{ kind: "pushbutton", name: "btn_yellow", color: "yellow", group: "buttons" },
+	{ kind: "pushbutton", name: "btn_orange", color: "orange", group: "buttons" },
+	{ kind: "pushbutton", name: "btn_gray", color: "gray", group: "buttons" },
+	{ kind: "pushbutton", name: "btn_lila", color: "lila", group: "buttons" },
+	{ kind: "pushbutton", name: "btn_brown", color: "brown", group: "buttons" },
 ];

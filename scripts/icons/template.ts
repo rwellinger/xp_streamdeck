@@ -496,6 +496,11 @@ const PUSHBUTTON_PALETTE: Record<PushButtonColor, { face: string; glint: string 
 	// Inactive/unlit button: dark matte face that still clears the bezel inner
 	// ring (#4b5563) and tile BG (#0d0d0d); muted glint reads as "off".
 	black: { face: "#27272a", glint: "#52525b" },
+	yellow: { face: "#eab308", glint: "#fef9c3" },
+	orange: { face: "#d97706", glint: "#fde68a" },
+	gray: { face: "#80868a", glint: "#e4e4e7" },
+	lila: { face: "#822c9e", glint: "#e9d5ff" },
+	brown: { face: "#915c2d", glint: "#f1d6b8" },
 };
 
 export function renderPushButtonIcon(def: PushButtonIcon): string {
