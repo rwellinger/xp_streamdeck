@@ -25,6 +25,7 @@ import {
 	renderDisplayIcon,
 	renderDotIcon,
 	renderGcuKeyIcon,
+	renderGuardCoverIcon,
 	renderGuardedIcon,
 	renderKnobIcon,
 	renderNudgeDisplayIcon,
@@ -169,6 +170,13 @@ async function main(): Promise<void> {
 				const svg = renderGuardedIcon(def, state);
 				const png = await renderPng(svg, 144);
 				await writeFile(resolve(groupDir, `${def.name}_${file}.png`), png);
+				guardedCount += 1;
+			}
+		} else if (def.kind === "guard-cover") {
+			for (const state of ["closed", "open"] as const) {
+				const svg = renderGuardCoverIcon(def, state);
+				const png = await renderPng(svg, 144);
+				await writeFile(resolve(groupDir, `${def.name}_${state}.png`), png);
 				guardedCount += 1;
 			}
 		} else if (def.kind === "switch") {

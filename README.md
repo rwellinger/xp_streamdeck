@@ -883,13 +883,14 @@ Button images shown on the Stream Deck are generated locally by a small TypeScri
 make icons
 ```
 
-Five kinds of icons are produced from a single catalog (`scripts/icons/catalog.ts`):
+Six kinds of icons are produced from a single catalog (`scripts/icons/catalog.ts`):
 
 - **`toggle`** — for action buttons that flip a state (AP HDG mode, FD on/off, …). Generates an `_on` + `_off` pair: bold uppercase label centered, colored LED bar at the bottom (lit in the accent color when ON, dark grey when OFF, with a soft glow).
 - **`display`** — for the **`dataref-display`** action (live X-Plane readouts: current altitude, wind, AP setpoints, …). Generates a single PNG: small caption + thin accent line in the top third, rest of the key left empty so Stream Deck's title overlay can render the live value cleanly underneath.
 - **`nudge`** — for single-press command buttons that increment/decrement an AP setpoint (heading bug, altitude target, V/S, source). Generates a single PNG: bold label at the top, big filled triangle in the accent color pointing in the action direction. Pair with the `command` action (with `Hold Mode` for continuous spin).
 - **`background`** — solid-color filler tile (no label, no accent). Generates a single PNG with the entire 144×144 painted in the entry's `color`. Useful as visual separators between functional clusters on the deck. Bundled set: black, white, yellow, red.
 - **`guarded`** — pairs with the **`guarded-command`** action. Generates a `_locked` + `_unlocked` pair: yellow-and-black hazard stripe at the top (signals "guarded"), bold label centered, LED bar at the bottom (lit in the group's accent color when unlocked, dark when locked). Bundled set lives in the `cockpit` group: `starter`, `starter_l` / `starter_r` (twin-engine), `fuel_cut`, `emer_gear`.
+- **`guard-cover`** — pairs with the **`dataref-toggle`** action for a safety cover that has its own DataRef. Generates a `_closed` + `_open` pair: red flip-up cover lying over a round button, or standing open above it. Bundled set lives in the `emergency` group: `guard`, `guard_1` / `guard_2` (twin-engine).
 
 ### Groups & color palette
 
@@ -941,7 +942,7 @@ Toggles produce `<name>_on.png` + `<name>_off.png`; displays and nudges produce 
    { kind: 'background', name: 'bg_orange', color: '#f59e0b', group: 'backgrounds' },
    ```
 
-   - `kind` — `'toggle'` for on/off buttons, `'display'` for live-readout headers, `'nudge'` for single-press arrow buttons, `'background'` for plain-color filler tiles, `'guarded'` for two-stage cover-protected buttons.
+   - `kind` — `'toggle'` for on/off buttons, `'display'` for live-readout headers, `'nudge'` for single-press arrow buttons, `'background'` for plain-color filler tiles, `'guarded'` for two-stage cover-protected buttons, `'guard-cover'` for a flip-up cover with its own state.
    - `name` — file-name stem; must be unique within its group. Output: `apu_on.png` + `apu_off.png` (toggle) or `cur_oat.png` / `crs_left.png` (display, nudge), inside the group's subdirectory.
    - `label` — text shown on the icon. **Toggle:** ≤ 4 chars renders at 44px; longer labels auto-shrink in fixed steps (5→36, 6→30, 7→26, 8→22, 9→20, 10+→18). **Display:** ≤ 6 characters comfortably (`AP HDG`, `W SPD`). **Nudge:** ≤ 4 characters (`HDG`, `SRC`, `ALT`, `VS`); the arrow is the visual focus.
    - `group` — one of `'autopilot'` / `'lights'` / `'cockpit'` / `'readouts'`. Drives **both** the accent color (see the table above) and the output subdirectory. To add a new group, extend the `IconGroup` type and `GROUP_ACCENT` map at the top of `catalog.ts`.

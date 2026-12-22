@@ -133,6 +133,10 @@ export type AlertIcon = IconBase & {
 // label + LED-bar follow toggle DNA. Sublabel for twin-engine pairs.
 // Pairs with the guarded-command action via <name>_locked.png / <name>_unlocked.png.
 export type GuardedIcon = IconBase & { kind: "guarded"; sublabel?: string };
+// Red flip-up safety cover over a round push button. The picture itself shows
+// the cover position, so it suits a cover that is its own DataRef.
+// Pairs with the dataref-toggle action via <name>_closed.png / <name>_open.png.
+export type GuardCoverIcon = IconBase & { kind: "guard-cover"; sublabel?: string };
 // 3-position toggle/slider switch — labelless, just a slot + offset knob.
 // Pairs with the dataref-switch action via <name>_min.png / _mid.png / _max.png.
 // Vertical: min=top, max=bottom. Horizontal: min=left, max=right.
@@ -183,6 +187,7 @@ export type IconDef =
 	| ViewIcon
 	| AlertIcon
 	| GuardedIcon
+	| GuardCoverIcon
 	| SwitchIcon
 	| DotIcon
 	| PushButtonIcon;
@@ -292,6 +297,11 @@ export const catalog: IconDef[] = [
 	{ kind: "guarded", name: "starter_r", label: "START", sublabel: "R", group: "cockpit" },
 	{ kind: "guarded", name: "fuel_cut", label: "FUEL CUT", group: "cockpit" },
 	{ kind: "guarded", name: "emer_gear", label: "EMER GEAR", group: "cockpit" },
+
+	// === Guard covers (flip-up cover as its own on/off state) ===
+	{ kind: "guard-cover", name: "guard", label: "GUARD", group: "emergency" },
+	{ kind: "guard-cover", name: "guard_1", label: "GUARD", sublabel: "1", group: "emergency" },
+	{ kind: "guard-cover", name: "guard_2", label: "GUARD", sublabel: "2", group: "emergency" },
 
 	// === 3-position switches (labelless slot + offset knob) ===
 	// Pair with the `dataref-switch` action (imageMin/Mid/Max). Vertical:

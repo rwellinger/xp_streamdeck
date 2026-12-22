@@ -17,6 +17,7 @@ import {
 	type DotIcon,
 	type GcuKeyIcon,
 	GROUP_ACCENT,
+	type GuardCoverIcon,
 	type GuardedIcon,
 	type KnobIcon,
 	type NudgeDisplayIcon,
@@ -673,6 +674,50 @@ export function renderGuardedIcon(def: GuardedIcon, state: GuardedState): string
   ${labelEls}
   ${glow}
   <rect x="${TOGGLE_BAR_INSET_X}" y="${barY}" width="${barWidth}" height="${TOGGLE_BAR_HEIGHT}" rx="${TOGGLE_BAR_RADIUS}" fill="${barFill}"/>
+</svg>`;
+}
+
+// === Guard cover (flip-up safety cover over a round push button) layout ===
+// "closed" = the cover lies over the whole button; "open" = it stands up at the
+// hinge (seen edge-on as a short trapezoid) and the unlit button is exposed.
+const GUARD_COVER_HINGE_COLOR = "#9ca3af";
+const GUARD_COVER_SHADE = "#000000";
+const GUARD_COVER_BUTTON_CY = 88;
+const GUARD_COVER_BUTTON_R = 48;
+const GUARD_COVER_LABEL_FONT_SIZE = 21;
+const GUARD_COVER_SUBLABEL_FONT_SIZE = 32;
+
+export type GuardCoverState = "closed" | "open";
+
+export function renderGuardCoverIcon(def: GuardCoverIcon, state: GuardCoverState): string {
+	const cover = GROUP_ACCENT[def.group];
+	const cx = SIZE / 2;
+	const cy = GUARD_COVER_BUTTON_CY;
+	const text = (label: string, size: number, centerY: number): string =>
+		`<text x="${cx}" y="${baselineFor(size, centerY)}" text-anchor="middle"
+        font-family="${FONT_STACK}" font-size="${size}" font-weight="800"
+        fill="${LABEL_COLOR}">${escapeXml(label)}</text>`;
+	const labelEls = def.sublabel
+		? text(def.label, GUARD_COVER_LABEL_FONT_SIZE, cy - 14) +
+			text(def.sublabel, GUARD_COVER_SUBLABEL_FONT_SIZE, cy + 18)
+		: text(def.label, GUARD_COVER_LABEL_FONT_SIZE, cy);
+
+	const body =
+		state === "closed"
+			? `<rect x="12" y="18" width="120" height="118" rx="12" fill="${cover}"/>
+  <rect x="22" y="32" width="100" height="92" rx="8" fill="${GUARD_COVER_SHADE}" opacity="0.22"/>
+  <rect x="28" y="24" width="88" height="5" rx="2.5" fill="#ffffff" opacity="0.45"/>
+  <rect x="24" y="8" width="96" height="12" rx="4" fill="${GUARD_COVER_HINGE_COLOR}"/>`
+			: `<circle cx="${cx}" cy="${cy}" r="${GUARD_COVER_BUTTON_R}" fill="${PUSHBUTTON_CHROME_OUTER}"/>
+  <circle cx="${cx}" cy="${cy}" r="${GUARD_COVER_BUTTON_R - 6}" fill="${PUSHBUTTON_PALETTE.black.face}" stroke="${PUSHBUTTON_INSET_SHADOW}" stroke-width="1.5"/>
+  <path d="M8,4 L136,4 L122,28 L22,28 Z" fill="${cover}"/>
+  <path d="M20,9 L124,9 L116,23 L28,23 Z" fill="${GUARD_COVER_SHADE}" opacity="0.35"/>
+  <rect x="24" y="28" width="96" height="8" rx="3" fill="${GUARD_COVER_HINGE_COLOR}"/>`;
+
+	return `<svg xmlns="http://www.w3.org/2000/svg" width="${SIZE}" height="${SIZE}" viewBox="0 0 ${SIZE} ${SIZE}">
+  <rect width="${SIZE}" height="${SIZE}" fill="${BG}"/>
+  ${body}
+  ${labelEls}
 </svg>`;
 }
 
