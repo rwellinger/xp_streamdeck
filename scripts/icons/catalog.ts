@@ -337,13 +337,20 @@ export const catalog: IconDef[] = [
 	{ kind: "display", name: "wind_spd", label: "W-SPD", group: "readouts" },
 	{ kind: "display", name: "wind_temp", label: "W-TEMP", group: "readouts" },
 
+	// === Common readouts ===
+	{ kind: "display", name: "hoist_dist", label: "H-DIST", group: "readouts" },
+
 	// === Engine readouts (PT6 turboprop: NG/ITT/TRQ/NP + house keeping) ===
 	{ kind: "display", name: "eng_ng", label: "NG", group: "readouts" },
 	{ kind: "display", name: "eng_n1", label: "N1", group: "readouts" },
+	{ kind: "display", name: "eng_n1_l", label: "N1-L", group: "readouts" },
+	{ kind: "display", name: "eng_n1_r", label: "N1-R", group: "readouts" },
 	{ kind: "display", name: "eng_itt", label: "ITT", group: "readouts" },
 	{ kind: "display", name: "eng_tot", label: "TOT", group: "readouts" },
 	{ kind: "display", name: "eng_mgt", label: "MGT", group: "readouts" },
 	{ kind: "display", name: "eng_trq", label: "TRQ", group: "readouts" },
+	{ kind: "display", name: "eng_trq_l", label: "TRQ-L", group: "readouts" },
+	{ kind: "display", name: "eng_trq_r", label: "TRQ-R", group: "readouts" },
 	{ kind: "display", name: "eng_np", label: "NP", group: "readouts" },
 	{ kind: "display", name: "eng_ff", label: "FF", group: "readouts" },
 	{ kind: "display", name: "eng_oil_p", label: "OIL P", group: "readouts" },
